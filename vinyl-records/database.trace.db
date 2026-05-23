@@ -1,0 +1,25 @@
+2026-05-06 18:02:32.397033-04:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLDataException: Data conversion error converting "'' (RECORDS: ""ID"" BIGINT NOT NULL)"; SQL statement:
+UPDATE "PUBLIC"."RECORDS" SET "ID"=? ,"DAMAGED"=? ,"NUMBER_TRACKS"=? ,"REC_ARTIST"=? ,"REC_LABEL"=? ,"REC_TITLE"=? ,"RECORD_SIZE"=? ,"RELEASE_YEAR"=?  WHERE "ID"=? [22018-240]
+2026-05-06 18:02:32.398990-04:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLDataException: Data conversion error converting "'' (RECORDS: ""ID"" BIGINT NOT NULL)"; SQL statement:
+UPDATE "PUBLIC"."RECORDS" SET "ID"=? ,"DAMAGED"=? ,"NUMBER_TRACKS"=? ,"REC_ARTIST"=? ,"REC_LABEL"=? ,"REC_TITLE"=? ,"RECORD_SIZE"=? ,"RELEASE_YEAR"=?  WHERE "ID"=? [22018-240]
+2026-05-06 18:03:11.857608-04:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * FROM RECORDS \000d\000aDELETE[*]* FROM RECORDS"; SQL statement:
+SELECT * FROM RECORDS 
+DELETE* FROM RECORDS [42000-240]
+2026-05-06 18:03:24.826525-04:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "DELETE[*]* FROM RECORDS"; expected "identifier"; SQL statement:
+DELETE* FROM RECORDS [42001-240]
+2026-05-06 18:03:33.918967-04:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]RECORDS DELETE* FROM RECORDS"; expected "ROLLBACK, REVOKE, RUNSCRIPT, RELEASE, REFRESH"; SQL statement:
+RECORDS DELETE* FROM RECORDS [42001-240]
+2026-05-06 18:04:23.014335-04:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]FROM RECORDS\000d\000aDELETE ALL"; SQL statement:
+FROM RECORDS
+DELETE ALL [42000-240]
+2026-05-06 18:05:16.376512-04:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT *\000d\000aFROM RECORDS\000d\000aDELETE [*]*"; SQL statement:
+SELECT *
+FROM RECORDS
+DELETE * [42000-240]

@@ -1,0 +1,43 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Records List</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+	integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+	crossorigin="anonymous">
+</head>
+<body class="m-4">
+	<div class="jumbotron"> <!--Creates a large grey box that calls extra attention to the text-->
+		<h1>List of Records</h1>
+	</div>
+	<div th:if="${#lists.isEmpty(records)}" class = "alert alert-info"><!--creates a light blue alert box -->
+		<p>No Records Found</p>
+	</div>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Title</th>
+				<th>Artist</th>
+				<th>Year Released</th>
+				<th>More Info</th>
+				
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="record:${records}">
+				<td th:text="${record.recTitle}"></td>
+				<td th:text="${record.recArtist}"></td>
+				<td th:text="${record.releaseYear}"></td>
+				<td><a th:href="@{/records/{id}(id=${record.id})}">View</a></td>
+
+			</tr>
+		</tbody>
+	</table>
+	<!--Bootstrap class that creates a solid blue button with rounded edges and white font-->
+	<a class="btn btn-primary" th:href="@{/add-record}">Add Record</a>
+	
+	<div class = "m-4 alert alert-info">Total Records: <strong th:text="${count}"></strong></div>
+</body>
+</html>
